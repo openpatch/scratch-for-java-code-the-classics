@@ -17,7 +17,7 @@ public class Menu extends Stage {
   public void whenKeyPressed(KeyCode key) {
 
     if (key == KeyCode.SPACE) {
-      Window.getInstance().transitionToStage(new Table(this.getCurrentBackdropName().equals("menu1")), 300);
+      Window.getInstance().transitionToStage(new Table(this.getCurrentBackdropName().equals("menu1")), 0.3);
       this.stopSound("theme");
     } else if (key == KeyCode.UP) {
       this.switchBackdrop("menu0");

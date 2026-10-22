@@ -3,7 +3,7 @@ package beatstreets;
 import org.openpatch.scratch.Operators;
 import org.openpatch.scratch.Random;
 import org.openpatch.scratch.Vector2;
-import org.openpatch.scratch.extensions.sound.SoundPlayback;
+import org.openpatch.scratch.SoundPlayback;
 
 /**
  * The scooter-riding enemy. The engine sound is a looping sound copy whose

@@ -1,8 +1,9 @@
 package eggzy;
 
+import org.openpatch.scratch.Layer;
 import org.openpatch.scratch.Sprite;
 import org.openpatch.scratch.Window;
-import org.openpatch.scratch.extensions.text.BitmapText;
+import org.openpatch.scratch.drawing.BitmapText;
 
 /**
  * Base class for all actors, standing in for the Pygame Zero Actor. Positions
@@ -35,7 +36,7 @@ public class EzActor extends Sprite {
     // These symbols substitute for the controller button images in text
     text.addGlyph('%', IMAGES + "xb_a.png");
     text.addGlyph('#', IMAGES + "xb_b.png");
-    text.setIsUI(true);
+    text.setLayer(Layer.UI);
     return text;
   }
 

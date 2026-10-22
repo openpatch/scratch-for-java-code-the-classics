@@ -1,9 +1,9 @@
 package myriapod;
 
+import org.openpatch.scratch.Layer;
 import java.util.ArrayList;
 import java.util.List;
 import org.openpatch.scratch.Sprite;
-import org.openpatch.scratch.UISprite;
 
 /** Displays the number of lives and the score. */
 public class HUD {
@@ -16,7 +16,8 @@ public class HUD {
     this.play = play;
 
     for (int i = 0; i < 4; i++) {
-      var s = new UISprite();
+      var s = new Sprite();
+      s.setLayer(Layer.UI);
       s.addCostume("life", "myriapod/assets/images/life.png");
       s.hide();
       play.add(s);
@@ -24,7 +25,8 @@ public class HUD {
     }
 
     for (int i = 0; i < 8; i++) {
-      var s = new UISprite();
+      var s = new Sprite();
+      s.setLayer(Layer.UI);
       for (int d = 0; d < 10; d++) {
         s.addCostume("digit" + d, String.format("myriapod/assets/images/digit%d.png", d));
       }

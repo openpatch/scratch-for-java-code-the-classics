@@ -1,7 +1,7 @@
 package kinetix;
 
+import org.openpatch.scratch.Layer;
 import org.openpatch.scratch.Sprite;
-import org.openpatch.scratch.UISprite;
 import org.openpatch.scratch.Window;
 
 /**
@@ -25,17 +25,20 @@ public class Menu extends Play {
 
     // Blit positions of the original: title (0, 0), startgame (20, 80) and
     // the press start animation (WIDTH/2 - 125, 530)
-    this.title = new UISprite();
+    this.title = new Sprite();
+    this.title.setLayer(Layer.UI);
     this.title.addCostume("title", "kinetix/assets/images/title.png");
     this.setPixelPosition(this.title, WIDTH / 2.0, HEIGHT / 2.0);
     this.add(this.title);
 
-    this.startGame = new UISprite();
+    this.startGame = new Sprite();
+    this.startGame.setLayer(Layer.UI);
     this.startGame.addCostume("startgame", "kinetix/assets/images/startgame.png");
     this.setPixelPosition(this.startGame, 20 + 300, 80 + 300);
     this.add(this.startGame);
 
-    this.start = new UISprite();
+    this.start = new Sprite();
+    this.start.setLayer(Layer.UI);
     for (int i = 0; i < 13; i++) {
       this.start.addCostume("start" + i, String.format("kinetix/assets/images/start%d.png", i));
     }

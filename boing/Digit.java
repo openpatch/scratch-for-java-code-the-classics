@@ -1,7 +1,7 @@
 package boing;
 
 import org.openpatch.scratch.TextAlign;
-import org.openpatch.scratch.extensions.text.BitmapText;
+import org.openpatch.scratch.drawing.BitmapText;
 
 /** One score digit, using the normal or goal-highlighted image glyph. */
 public class Digit extends BitmapText {

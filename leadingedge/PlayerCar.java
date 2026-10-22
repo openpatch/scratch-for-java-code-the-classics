@@ -1,7 +1,7 @@
 package leadingedge;
 
 import org.openpatch.scratch.Operators;
-import org.openpatch.scratch.extensions.sound.SoundPlayback;
+import org.openpatch.scratch.SoundPlayback;
 
 /**
  * The player's car: accelerate, brake and steer. Corners shift the car's X

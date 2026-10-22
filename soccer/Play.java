@@ -1,5 +1,6 @@
 package soccer;
 
+import org.openpatch.scratch.Layer;
 import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.List;
@@ -7,7 +8,6 @@ import org.openpatch.scratch.Operators;
 import org.openpatch.scratch.Random;
 import org.openpatch.scratch.Sprite;
 import org.openpatch.scratch.Stage;
-import org.openpatch.scratch.UISprite;
 import org.openpatch.scratch.Vector2;
 import org.openpatch.scratch.Window;
 
@@ -344,13 +344,15 @@ public class Play extends Stage {
       // First team to 9 wins
       if (Math.max(this.teams[0].score, this.teams[1].score) == 9 && this.scoreTimer == 1) {
         this.frozen = true;
-        var over = new UISprite();
+        var over = new Sprite();
+        over.setLayer(Layer.UI);
         int winner = this.teams[1].score > this.teams[0].score ? 1 : 0;
         over.addCostume("over", String.format("soccer/assets/images/over%d.png", winner));
         over.setPosition(0, 0);
         this.add(over);
         for (int t = 0; t < 2; t++) {
-          var score = new UISprite();
+          var score = new Sprite();
+          score.setLayer(Layer.UI);
           score.addCostume("l", String.format("soccer/assets/images/l%d%d.png", t, this.teams[t].score));
           score.switchCostume("l");
           // Blit position in the original: (HALF_WINDOW_W + 25 - 125 * t, 144)

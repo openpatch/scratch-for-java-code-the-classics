@@ -1,19 +1,21 @@
 package soccer;
 
-import org.openpatch.scratch.UISprite;
+import org.openpatch.scratch.Layer;
+import org.openpatch.scratch.Sprite;
 
 /** The score bar at the top of the screen. */
 public class ScoreBar {
 
   private final Play play;
-  private final UISprite bar;
-  private final UISprite[] scores = new UISprite[2];
-  private final UISprite goal;
+  private final Sprite bar;
+  private final Sprite[] scores = new Sprite[2];
+  private final Sprite goal;
 
   public ScoreBar(Play play) {
     this.play = play;
 
-    this.bar = new UISprite();
+    this.bar = new Sprite();
+    this.bar.setLayer(Layer.UI);
     this.bar.addCostume("bar", "soccer/assets/images/bar.png");
     this.bar.switchCostume("bar");
     // Blit position in the original: (HALF_WINDOW_W - 176, 0)
@@ -23,14 +25,16 @@ public class ScoreBar {
     play.add(this.bar);
 
     for (int i = 0; i < 2; i++) {
-      this.scores[i] = new UISprite();
+      this.scores[i] = new Sprite();
+      this.scores[i].setLayer(Layer.UI);
       for (int d = 0; d < 10; d++) {
         this.scores[i].addCostume("s" + d, String.format("soccer/assets/images/s%d.png", d));
       }
       play.add(this.scores[i]);
     }
 
-    this.goal = new UISprite();
+    this.goal = new Sprite();
+    this.goal.setLayer(Layer.UI);
     this.goal.addCostume("goal", "soccer/assets/images/goal.png");
     this.goal.switchCostume("goal");
     // Blit position in the original: (HALF_WINDOW_W - 300, HEIGHT / 2 - 88)

@@ -2,11 +2,11 @@ package boing;
 
 import org.openpatch.scratch.*;
 
-public class Impact extends AnimatedSprite {
+public class Impact extends Sprite {
 
   public Impact(Vector2 position) {
     this.setPosition(position);
-    this.addAnimation("impact", frame -> String.format("boing/assets/images/impact%d.png", frame - 1), 5);
+    this.addAnimation("impact", "boing/assets/images/impact%d.png", 0, 4);
   }
 
   public void run() {

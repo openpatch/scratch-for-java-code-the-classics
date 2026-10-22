@@ -1,6 +1,6 @@
 package beatstreets;
 
-import org.openpatch.scratch.extensions.text.BitmapText;
+import org.openpatch.scratch.drawing.BitmapText;
 
 /** The utility functions of the original module. */
 public final class Util {

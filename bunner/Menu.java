@@ -1,7 +1,8 @@
 package bunner;
 
+import org.openpatch.scratch.Layer;
 import org.openpatch.scratch.KeyCode;
-import org.openpatch.scratch.UISprite;
+import org.openpatch.scratch.Sprite;
 import org.openpatch.scratch.Window;
 
 /**
@@ -10,12 +11,14 @@ import org.openpatch.scratch.Window;
  */
 public class Menu extends Play {
 
-  private final UISprite title = new UISprite();
-  private final UISprite start = new UISprite();
+  private final Sprite title = new Sprite();
+  private final Sprite start = new Sprite();
 
   public Menu() {
     super(false);
 
+    this.title.setLayer(Layer.UI);
+    this.start.setLayer(Layer.UI);
     this.title.addCostume("title", "bunner/assets/images/title.png");
     this.title.setPosition(0, 0);
     this.add(this.title);

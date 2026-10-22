@@ -88,7 +88,7 @@ public class Table extends Stage {
           this.scoreLeft++;
 
           if (scoreLeft > 9) {
-            Window.getInstance().transitionToStage(new GameOver(), 300);
+            Window.getInstance().transitionToStage(new GameOver(), 0.3);
             this.stopSound("theme");
           }
 
@@ -98,7 +98,7 @@ public class Table extends Stage {
           this.scoreRight++;
 
           if (scoreRight > 9) {
-            Window.getInstance().transitionToStage(new GameOver(), 300);
+            Window.getInstance().transitionToStage(new GameOver(), 0.3);
             this.stopSound("theme");
           }
 

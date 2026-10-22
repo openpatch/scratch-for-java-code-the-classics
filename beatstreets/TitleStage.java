@@ -1,7 +1,7 @@
 package beatstreets;
 
 import org.openpatch.scratch.TextAlign;
-import org.openpatch.scratch.extensions.text.BitmapText;
+import org.openpatch.scratch.drawing.BitmapText;
 
 /**
  * The title screen. Shows the flashing logo and waits for the player to press

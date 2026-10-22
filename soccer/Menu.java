@@ -1,7 +1,8 @@
 package soccer;
 
+import org.openpatch.scratch.Layer;
 import org.openpatch.scratch.KeyCode;
-import org.openpatch.scratch.UISprite;
+import org.openpatch.scratch.Sprite;
 import org.openpatch.scratch.Window;
 
 /**
@@ -15,7 +16,7 @@ public class Menu extends Play {
     DIFFICULTY
   }
 
-  private final UISprite menuImage = new UISprite();
+  private final Sprite menuImage = new Sprite();
 
   private MenuState menuState = MenuState.NUM_PLAYERS;
   private int menuNumPlayers = 1;
@@ -24,6 +25,7 @@ public class Menu extends Play {
   public Menu() {
     super(null, null, 2);
 
+    this.menuImage.setLayer(Layer.UI);
     this.menuImage.addCostume("menu01", "soccer/assets/images/menu01.png");
     this.menuImage.addCostume("menu02", "soccer/assets/images/menu02.png");
     this.menuImage.addCostume("menu10", "soccer/assets/images/menu10.png");

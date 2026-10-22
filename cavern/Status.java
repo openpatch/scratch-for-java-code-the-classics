@@ -113,7 +113,7 @@ public class Status {
         x + s.getWidth() / 2.0 - Play.WIDTH / 2.0,
         Play.HEIGHT / 2.0 - (ICON_Y + s.getHeight() / 2.0));
     s.show();
-    return x + s.getWidth();
+    return x + (int) Math.round(s.getWidth());
   }
 
   private int charWidth(char c) {

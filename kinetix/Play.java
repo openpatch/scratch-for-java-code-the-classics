@@ -1,5 +1,6 @@
 package kinetix;
 
+import org.openpatch.scratch.Layer;
 import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.HashSet;
@@ -9,9 +10,8 @@ import org.openpatch.scratch.Operators;
 import org.openpatch.scratch.Random;
 import org.openpatch.scratch.Sprite;
 import org.openpatch.scratch.Stage;
-import org.openpatch.scratch.UISprite;
 import org.openpatch.scratch.Window;
-import org.openpatch.scratch.extensions.text.BitmapText;
+import org.openpatch.scratch.drawing.BitmapText;
 
 /**
  * The play area: bat, ball, bricks, barrels, bullets and impacts, with the
@@ -209,7 +209,7 @@ public class Play extends Stage {
   };
 
   public Play(Controls controls) {
-    this.getSorting().by(Comparator.comparingInt(this::drawLayer));
+    this.sortBy(Comparator.comparingInt(this::drawLayer));
     this.controls = controls;
     if (controls instanceof AIControls aiControls) {
       aiControls.setGame(this);
@@ -253,12 +253,13 @@ public class Play extends Stage {
     for (int digit = 0; digit < 10; digit++) {
       this.scoreText.addGlyph((char) ('0' + digit), "kinetix/assets/images/digit" + digit + ".png");
     }
-    this.scoreText.setIsUI(true);
+    this.scoreText.setLayer(Layer.UI);
     this.scoreText.setLetterSpacing(55 - 75);
     this.scoreText.setPosition(15 - WIDTH / 2.0, HEIGHT / 2.0 - 50);
     this.add(this.scoreText);
     for (int i = 0; i < 6; i++) {
-      var life = new UISprite();
+      var life = new Sprite();
+      life.setLayer(Layer.UI);
       life.addCostume("life", "kinetix/assets/images/life.png");
       life.hide();
       this.add(life);
@@ -313,7 +314,8 @@ public class Play extends Stage {
     } else {
       this.playSound("game_over0");
       this.gameOver = true;
-      this.gameOverSprite = new UISprite();
+      this.gameOverSprite = new Sprite();
+      this.gameOverSprite.setLayer(Layer.UI);
       for (int i = 0; i < 15; i++) {
         this.gameOverSprite.addCostume(
             "gameover" + i, String.format("kinetix/assets/images/gameover%d.png", i));
@@ -791,7 +793,7 @@ public class Play extends Stage {
 
   /** Doors, shadows, bricks, moving objects, impacts, then the UI. */
   private int drawLayer(Sprite sprite) {
-    if (sprite instanceof UISprite || sprite == this.scoreText) return 5;
+    if (sprite.getLayer() == Layer.UI || sprite == this.scoreText) return 5;
     if (sprite instanceof Impact) return 4;
     if (sprite instanceof Brick) return 2;
     if (sprite instanceof KxActor) return 3;

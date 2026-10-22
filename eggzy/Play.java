@@ -10,12 +10,11 @@ import org.openpatch.scratch.Random;
 import org.openpatch.scratch.Sprite;
 import org.openpatch.scratch.Stage;
 import org.openpatch.scratch.TextAlign;
-import org.openpatch.scratch.UISprite;
 import org.openpatch.scratch.Vector2;
 import org.openpatch.scratch.Window;
-import org.openpatch.scratch.extensions.text.BitmapText;
-import org.openpatch.scratch.extensions.tiled.MapObject;
-import org.openpatch.scratch.extensions.tiled.TiledMap;
+import org.openpatch.scratch.drawing.BitmapText;
+import org.openpatch.scratch.tiled.MapObject;
+import org.openpatch.scratch.tiled.TiledMap;
 
 /**
  * The play state: the level with its tiles, doors, gems and enemies, the
@@ -153,7 +152,7 @@ public class Play extends Stage {
     Gem.newGame();
 
     this.player = new Player(this, controls);
-    this.getSorting().by(Comparator.comparingInt(this::drawLayer));
+    this.sortBy(Comparator.comparingInt(this::drawLayer));
 
     for (List<Replays.Entry> replay : Replays.all) {
       this.ghostPlayers.add(new GhostPlayer(this, replay));
@@ -188,7 +187,8 @@ public class Play extends Stage {
   }
 
   private void addUiSprite(String image, double centreX, double centreY) {
-    UISprite sprite = new UISprite();
+    Sprite sprite = new Sprite();
+    sprite.setLayer(Layer.UI);
     sprite.addCostume(image, EzActor.IMAGES + image + ".png");
     sprite.switchCostume(image);
     setPixelPosition(sprite, centreX, centreY);
@@ -515,7 +515,7 @@ public class Play extends Stage {
     this.remove(stamper);
 
     // Draw the level tiles, from the map's tile layer
-    this.levelMap.stampLayerToBackground(TILE_LAYER);
+    this.levelMap.showLayer(TILE_LAYER, Layer.BACKGROUND);
   }
 
   /** Is the given rectangle blocked by tiles, a closed door or the level edge? */

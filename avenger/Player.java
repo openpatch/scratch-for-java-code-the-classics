@@ -3,7 +3,7 @@ package avenger;
 import org.openpatch.scratch.Operators;
 import org.openpatch.scratch.Random;
 import org.openpatch.scratch.Sprite;
-import org.openpatch.scratch.extensions.sound.SoundPlayback;
+import org.openpatch.scratch.SoundPlayback;
 
 /** The player ship. The position is kept in world pixel coordinates. */
 public class Player extends WrapActor {

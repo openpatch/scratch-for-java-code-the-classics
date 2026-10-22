@@ -12,7 +12,7 @@ public class GameOver extends Stage {
   public void whenKeyPressed(KeyCode key) {
 
     if (key == KeyCode.SPACE) {
-      Window.getInstance().transitionToStage(new Menu(), 300);
+      Window.getInstance().transitionToStage(new Menu(), 0.3);
     }
   }
 }

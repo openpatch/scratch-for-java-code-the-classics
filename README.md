@@ -1,6 +1,6 @@
 # Scratch for Java - Code the Classics
 
-Reimplementations of the games from *Code the Classics Volume 1* and *Code the Classics Volume 2* by Raspberry Pi Press, using [Scratch for Java](https://scratch4j.openpatch.org/) 6.3.0:
+Reimplementations of the games from *Code the Classics Volume 1* and *Code the Classics Volume 2* by Raspberry Pi Press, using [Scratch for Java](https://scratch4j.openpatch.org/) 7.0:
 
 Volume 1:
 
@@ -18,9 +18,9 @@ Volume 2:
 - Kinetix
 - Leading Edge
 
-Download the scratch4j 6.3.0 jar files (https://scratch4j.openpatch.org/download) for your operating system and put them into the +libs folder.
+Download the Scratch for Java 7.0 jar (`scratch-<version>-all.jar`, https://scratch4j.openpatch.org/download) and put it into the `+libs` folder. It runs on Windows, macOS and Linux.
 
-This repo and setup works in VSCode and in BlueJ. For Intellij or Eclipse you need to configure the path to the libraries yourself.
+This repo works in Scratch for Java Studio and in VS Code. For IntelliJ or Eclipse you need to configure the path to the library yourself.
 
 Run the `main` method of each game's `Game` class to start it (for example `boing.Game`).
 

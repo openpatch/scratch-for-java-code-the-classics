@@ -1,5 +1,6 @@
 package avenger;
 
+import org.openpatch.scratch.Layer;
 import java.awt.image.BufferedImage;
 import java.io.File;
 import java.io.IOException;
@@ -8,7 +9,7 @@ import java.util.List;
 import javax.imageio.ImageIO;
 import org.openpatch.scratch.Random;
 import org.openpatch.scratch.TextAlign;
-import org.openpatch.scratch.extensions.text.BitmapText;
+import org.openpatch.scratch.drawing.BitmapText;
 import org.openpatch.scratch.Sprite;
 import org.openpatch.scratch.Stage;
 import org.openpatch.scratch.Window;
@@ -166,7 +167,7 @@ public class Play extends Stage {
     };
     this.scoreText.setAlign(TextAlign.RIGHT);
     this.scoreText.setPosition(WIDTH - 20 - WIDTH / 2.0, HEIGHT / 2.0 - 28);
-    this.scoreText.setIsUI(true);
+    this.scoreText.setLayer(Layer.UI);
     this.add(this.scoreText);
 
     this.waveText = new BitmapText(Utils.img("font%03d")) {
@@ -182,7 +183,7 @@ public class Play extends Stage {
     // One line is that many pixels apart in the original
     this.waveText.setLineSpacing(65 - this.waveText.getHeight());
     this.waveText.showText("");
-    this.waveText.setIsUI(true);
+    this.waveText.setLayer(Layer.UI);
     this.add(this.waveText);
 
     this.gameOverText = new BitmapText(Utils.img("font%03d")) {
@@ -193,7 +194,7 @@ public class Play extends Stage {
     };
     this.gameOverText.setAlign(TextAlign.CENTER);
     this.gameOverText.setPosition(0, 100);
-    this.gameOverText.setIsUI(true);
+    this.gameOverText.setLayer(Layer.UI);
     this.add(this.gameOverText);
 
     // Load the terrain mask, used to check whether a human is on the ground
@@ -471,8 +472,8 @@ public class Play extends Stage {
     // Draw the background five times. The x/y values are divided by 2 so that
     // it moves slower than the foreground terrain - parallax scrolling
     var background = this.bgSprites.get(0);
-    int bgWidth = background.getWidth();
-    int bgHeight = background.getHeight();
+    int bgWidth = (int) Math.round(background.getWidth());
+    int bgHeight = (int) Math.round(background.getHeight());
     int bgLeft = Math.floorDiv(left, 2);
     int bgTop = Math.floorDiv(top, 2);
     for (int i = 0; i < this.bgSprites.size(); i++) {
@@ -484,8 +485,8 @@ public class Play extends Stage {
     // Draw the terrain twice, the second one for when we're near the
     // right-hand side of the level, just before it wraps back around
     var terrain = this.terrainSprites.get(0);
-    int terrainWidth = terrain.getWidth();
-    int terrainHeight = terrain.getHeight();
+    int terrainWidth = (int) Math.round(terrain.getWidth());
+    int terrainHeight = (int) Math.round(terrain.getHeight());
     for (int i = 0; i < this.terrainSprites.size(); i++) {
       var sprite = this.terrainSprites.get(i);
       this.setScreenPosition(sprite, left + (double) terrainWidth * i + terrainWidth / 2.0,

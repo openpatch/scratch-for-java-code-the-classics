@@ -1,5 +1,6 @@
 package leadingedge;
 
+import org.openpatch.scratch.Layer;
 import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.List;
@@ -12,9 +13,9 @@ import org.openpatch.scratch.Sprite;
 import org.openpatch.scratch.Stage;
 import org.openpatch.scratch.TextAlign;
 import org.openpatch.scratch.Window;
-import org.openpatch.scratch.extensions.drawing.Drawing;
-import org.openpatch.scratch.extensions.drawing.DrawingSprite;
-import org.openpatch.scratch.extensions.text.BitmapText;
+import org.openpatch.scratch.drawing.Drawing;
+import org.openpatch.scratch.drawing.DrawingSprite;
+import org.openpatch.scratch.drawing.BitmapText;
 
 /**
  * The race: the track, the cars, the camera and everything that is displayed
@@ -150,8 +151,6 @@ public class Play extends Stage {
   public boolean timeUp = false;
   public double startTimer = 0;
 
-  private double accumulatedTime = 0;
-
   private final Scene scene;
 
   /** Music has its own sprite so it can stop independently of sound effects. */
@@ -238,7 +237,7 @@ public class Play extends Stage {
     text.setLetterSpacing(font.equals("font") ? FONT_LETTER_SPACING : 0);
     // The % sign substitutes for the controller button image
     text.addGlyph('%', imagePath("xb_a"));
-    text.setIsUI(true);
+    text.setLayer(Layer.UI);
     return text;
   }
 
@@ -274,7 +273,6 @@ public class Play extends Stage {
     this.timer = 0;
     this.raceComplete = false;
     this.timeUp = false;
-    this.accumulatedTime = 0;
     this.startTimer = this.playerCar != null ? 3.999 : 0;
   }
 
@@ -301,19 +299,13 @@ public class Play extends Stage {
 
   @Override
   public void run() {
-    double deltaTime = this.getDeltaTime();
     if (this.controls != null) {
       this.controls.update();
     }
     this.keyboardControls.update();
 
-    // Use the library's elapsed game time in fixed physics steps, preserving
-    // the original racer's integration when frame intervals vary.
-    this.accumulatedTime += deltaTime;
-    while (this.accumulatedTime >= FIXED_TIMESTEP) {
-      this.accumulatedTime -= FIXED_TIMESTEP;
-      this.update(FIXED_TIMESTEP);
-    }
+    // Every tick is one fixed physics step of 1/60 s, as in the original racer.
+    this.update(FIXED_TIMESTEP);
 
     // Keep the music looping, like pgzero's music.play
     if (this.playerCar != null && !this.raceComplete) {

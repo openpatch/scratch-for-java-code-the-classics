@@ -4,7 +4,7 @@ import org.openpatch.scratch.Sprite;
 import org.openpatch.scratch.Stage;
 import org.openpatch.scratch.TextAlign;
 import org.openpatch.scratch.Window;
-import org.openpatch.scratch.extensions.text.BitmapText;
+import org.openpatch.scratch.drawing.BitmapText;
 
 /**
  * The game over screen. Shows how long the player survived, and a "new

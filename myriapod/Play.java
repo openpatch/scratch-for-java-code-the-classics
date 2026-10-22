@@ -1,5 +1,6 @@
 package myriapod;
 
+import org.openpatch.scratch.Layer;
 import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.HashSet;
@@ -8,7 +9,6 @@ import org.openpatch.scratch.KeyCode;
 import org.openpatch.scratch.Random;
 import org.openpatch.scratch.Sprite;
 import org.openpatch.scratch.Stage;
-import org.openpatch.scratch.UISprite;
 import org.openpatch.scratch.Window;
 
 public class Play extends Stage {
@@ -44,7 +44,7 @@ public class Play extends Stage {
 
   public Play(boolean withPlayer) {
     this.theme.addSound("theme", "myriapod/assets/music/theme.wav");
-    this.getSorting().by(Comparator.comparingInt(Play::drawLayer)
+    this.sortBy(Comparator.comparingInt(Play::drawLayer)
         .thenComparingInt(sprite -> sprite instanceof MyrActor actor ? actor.my : 0));
 
     for (int i = 0; i < 3; i++) {
@@ -254,7 +254,8 @@ public class Play extends Stage {
       if (this.player != null && this.player.lives == 0 && this.player.timer == 100) {
         this.frozen = true;
         this.playSound("gameover");
-        this.overSprite = new UISprite();
+        this.overSprite = new Sprite();
+        this.overSprite.setLayer(Layer.UI);
         this.overSprite.addCostume("over", "myriapod/assets/images/over.png");
         this.overSprite.setPosition(0, 0);
         this.add(this.overSprite);
@@ -268,7 +269,7 @@ public class Play extends Stage {
 
   /** World objects sort by y; explosions, the flying enemy and UI draw above them. */
   private static int drawLayer(Sprite sprite) {
-    if (sprite instanceof UISprite) {
+    if (sprite.getLayer() == Layer.UI) {
       return 3;
     }
     if (sprite instanceof FlyingEnemy) {

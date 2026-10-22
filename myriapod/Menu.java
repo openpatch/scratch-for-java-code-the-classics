@@ -1,8 +1,8 @@
 package myriapod;
 
+import org.openpatch.scratch.Layer;
 import org.openpatch.scratch.KeyCode;
 import org.openpatch.scratch.Sprite;
-import org.openpatch.scratch.UISprite;
 import org.openpatch.scratch.Window;
 
 /**
@@ -17,12 +17,14 @@ public class Menu extends Play {
   public Menu() {
     super(false);
 
-    this.title = new UISprite();
+    this.title = new Sprite();
+    this.title.setLayer(Layer.UI);
     this.title.addCostume("title", "myriapod/assets/images/title.png");
     this.title.setPosition(0, 0);
     this.add(this.title);
 
-    this.pressSpace = new UISprite();
+    this.pressSpace = new Sprite();
+    this.pressSpace.setLayer(Layer.UI);
     for (int i = 0; i < 14; i++) {
       this.pressSpace.addCostume("space" + i, String.format("myriapod/assets/images/space%d.png", i));
     }

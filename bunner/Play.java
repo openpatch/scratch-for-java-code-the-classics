@@ -1,5 +1,6 @@
 package bunner;
 
+import org.openpatch.scratch.Layer;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.Comparator;
@@ -9,7 +10,7 @@ import org.openpatch.scratch.Operators;
 import org.openpatch.scratch.Random;
 import org.openpatch.scratch.Sprite;
 import org.openpatch.scratch.Stage;
-import org.openpatch.scratch.extensions.fs.SaveData;
+import org.openpatch.scratch.save.SaveData;
 import org.openpatch.scratch.Window;
 
 public class Play extends Stage {
@@ -193,7 +194,8 @@ public class Play extends Stage {
         Play.highScore = Math.max(Play.highScore, this.score());
         Play.saveHighScore(Play.highScore);
         this.frozen = true;
-        var over = new org.openpatch.scratch.UISprite();
+        var over = new Sprite();
+        over.setLayer(Layer.UI);
         over.addCostume("gameover", "bunner/assets/images/gameover.png");
         over.setPosition(0, 0);
         this.add(over);

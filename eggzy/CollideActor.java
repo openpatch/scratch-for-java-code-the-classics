@@ -56,11 +56,11 @@ public class CollideActor extends EzActor {
 
   /** Overridden by Player and Enemy. */
   public int getCollidableWidth() {
-    return this.getWidth();
+    return (int) Math.round(this.getWidth());
   }
 
   /** Overridden by Player and Enemy. */
   public int getCollidableHeight() {
-    return this.getHeight();
+    return (int) Math.round(this.getHeight());
   }
 }

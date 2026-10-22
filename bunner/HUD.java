@@ -1,7 +1,8 @@
 package bunner;
 
+import org.openpatch.scratch.Layer;
 import org.openpatch.scratch.TextAlign;
-import org.openpatch.scratch.extensions.text.BitmapText;
+import org.openpatch.scratch.drawing.BitmapText;
 
 /** Displays the score and the high score at the top of the screen. */
 public class HUD {
@@ -29,7 +30,7 @@ public class HUD {
     for (int digit = 0; digit < 10; digit++) {
       number.addGlyph((char) ('0' + digit), "bunner/assets/images/digit0" + digit + ".png");
     }
-    number.setIsUI(true);
+    number.setLayer(Layer.UI);
     number.setLetterSpacing(DIGIT_DISTANCE - 35);
     return number;
   }

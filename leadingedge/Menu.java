@@ -4,9 +4,9 @@ import org.openpatch.scratch.Color;
 import org.openpatch.scratch.Operators;
 import org.openpatch.scratch.Sprite;
 import org.openpatch.scratch.Window;
-import org.openpatch.scratch.extensions.drawing.Drawing;
-import org.openpatch.scratch.extensions.drawing.DrawingSprite;
-import org.openpatch.scratch.extensions.text.BitmapText;
+import org.openpatch.scratch.drawing.Drawing;
+import org.openpatch.scratch.drawing.DrawingSprite;
+import org.openpatch.scratch.drawing.BitmapText;
 
 /**
  * The title screen. Just like the original, a demo race runs in the background
@@ -47,12 +47,10 @@ public class Menu extends Play {
   public void run() {
     super.run();
 
-    double deltaTime = this.getDeltaTime();
-
     // If the demo race has been running for a while, reset it, otherwise the
     // AI cars will run out of track
-    this.demoResetTimer -= deltaTime;
-    this.demoStartTimer += deltaTime;
+    this.demoResetTimer -= FIXED_TIMESTEP;
+    this.demoStartTimer += FIXED_TIMESTEP;
     if (this.demoResetTimer <= 0) {
       this.initWorld(null);
       this.demoResetTimer = 2 * 60;

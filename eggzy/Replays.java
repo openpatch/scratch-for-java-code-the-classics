@@ -3,7 +3,7 @@ package eggzy;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
-import org.openpatch.scratch.extensions.fs.SaveData;
+import org.openpatch.scratch.save.SaveData;
 
 /**
  * The replays of previous runs, saved with {@link SaveData} in the operating

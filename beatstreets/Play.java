@@ -7,7 +7,7 @@ import org.openpatch.scratch.Sprite;
 import org.openpatch.scratch.TextAlign;
 import org.openpatch.scratch.Vector2;
 import org.openpatch.scratch.Window;
-import org.openpatch.scratch.extensions.text.BitmapText;
+import org.openpatch.scratch.drawing.BitmapText;
 
 /**
  * The play state of the game: the scrolling level with its stages, the
@@ -219,7 +219,7 @@ public class Play extends GameStage {
 
     // Draw the game objects sorted by their Y position, above the background
     // and behind the UI
-    this.getSorting().by((a, b) -> Double.compare(this.sortKey(a), this.sortKey(b)));
+    this.sortBy((a, b) -> Double.compare(this.sortKey(a), this.sortKey(b)));
   }
 
   /** The key a sprite is drawn at: background, game objects, then UI. */
