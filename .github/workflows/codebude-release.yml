@@ -1,0 +1,53 @@
+name: Codebude release zips
+
+# Builds dist/<game>-codebude-<version>.zip for each game (tools/release.sh) and attaches them
+# to the GitHub release, so a new release gets its Codebude import zips.
+# The games are compiled against the same Scratch for Java commit Codebude bundles.
+
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          path: games
+      - uses: actions/checkout@v7
+        with:
+          repository: openpatch/scratch-for-java
+          path: scratch-for-java
+          ref: 500b87a9248ed4cd6e2006837362c11b5c7dcbff # 7.4.0, the version Codebude bundles
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: "21"
+          cache: maven
+          cache-dependency-path: scratch-for-java/**/pom.xml
+      - name: Build Scratch for Java
+        working-directory: scratch-for-java
+        run: mvn -q package -pl all -am -DskipTests
+      - name: Compile the games
+        working-directory: games
+        run: |
+          JAR=$(ls -t ../scratch-for-java/all/target/scratch-*-all.jar | grep -v nrw | head -1)
+          javac -cp "$JAR" -d "$RUNNER_TEMP/classes" */*.java
+      - name: Pack the Codebude zips
+        working-directory: games
+        env:
+          VERSION: ${{ github.event_name == 'release' && github.ref_name || 'dev' }}
+        run: tools/release.sh "${VERSION#v}"
+      - name: Attach the zips to the release
+        if: github.event_name == 'release'
+        working-directory: games
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ github.event.release.tag_name }}
+        run: gh release upload "$TAG" dist/*-codebude-*.zip --clobber

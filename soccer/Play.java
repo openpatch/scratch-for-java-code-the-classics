@@ -68,19 +68,19 @@ public class Play extends Stage {
   private final Sprite theme = new Sprite();
 
   public Play(Controls p1, Controls p2, int difficulty) {
-    this.theme.addSound("theme", "soccer/assets/music/theme.wav");
+    this.theme.addSound("theme", "soccer/assets/music/theme.ogg");
     this.teams[0] = new Team(p1);
     this.teams[1] = new Team(p2);
     this.difficulty = Difficulty.DIFFICULTY[difficulty];
 
-    this.addSound("crowd", "soccer/assets/sounds/crowd.wav");
-    this.addSound("start", "soccer/assets/sounds/start.wav");
-    this.addSound("move", "soccer/assets/sounds/move.wav");
+    this.addSound("crowd", "soccer/assets/sounds/crowd.ogg");
+    this.addSound("start", "soccer/assets/sounds/start.ogg");
+    this.addSound("move", "soccer/assets/sounds/move.ogg");
     for (int i = 0; i < 4; i++) {
-      this.addSound("kick" + i, String.format("soccer/assets/sounds/kick%d.wav", i));
+      this.addSound("kick" + i, String.format("soccer/assets/sounds/kick%d.ogg", i));
     }
     for (int i = 0; i < 2; i++) {
-      this.addSound("goal" + i, String.format("soccer/assets/sounds/goal%d.wav", i));
+      this.addSound("goal" + i, String.format("soccer/assets/sounds/goal%d.ogg", i));
     }
 
     this.pitch.addCostume("pitch", "soccer/assets/images/pitch.png");

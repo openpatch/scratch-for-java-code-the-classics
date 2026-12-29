@@ -38,6 +38,19 @@ java -cp '+libs/*:build' boing.Game
 
 On Windows, use `;` instead of `:` in the runtime classpath.
 
+## Codebude
+
+The games also run in the browser, in [Codebude](https://codebude.openpatch.org/). Each
+[release](https://github.com/openpatch/scratch-for-java-code-the-classics/releases) has one zip per game
+(`boing-codebude-<version>.zip`): create a Java project, import the zip, open the `Game` class and press Run.
+
+To build the zips yourself (into `dist/`):
+
+```sh
+tools/release.sh              # all games
+tools/release.sh dev boing    # only this one
+```
+
 ## Assets Attribution
 
 All sound files and images are adapted from *Code the Classics Volume 1* and *Code the Classics Volume 2* by Russell Barnes, Raspberry Pi Press.  

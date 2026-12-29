@@ -18,7 +18,7 @@ public class LoopSound extends Sprite {
     this.name = name;
     this.count = count;
     for (int i = 0; i < count; i++) {
-      this.addSound(name + i, "bunner/assets/sounds/" + name + i + ".wav");
+      this.addSound(name + i, "bunner/assets/sounds/" + name + i + ".ogg");
     }
   }
 

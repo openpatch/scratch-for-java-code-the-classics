@@ -47,25 +47,25 @@ public class Play extends Stage {
   }
 
   public Play(boolean withBunner) {
-    this.theme.addSound("theme", "bunner/assets/music/theme.wav");
-    this.addSound("bell0", "bunner/assets/sounds/bell0.wav");
-    this.addSound("dirt0", "bunner/assets/sounds/dirt0.wav");
-    this.addSound("eagle0", "bunner/assets/sounds/eagle0.wav");
-    this.addSound("grass0", "bunner/assets/sounds/grass0.wav");
-    this.addSound("jump0", "bunner/assets/sounds/jump0.wav");
-    this.addSound("log0", "bunner/assets/sounds/log0.wav");
-    this.addSound("road0", "bunner/assets/sounds/road0.wav");
-    this.addSound("sidewalk0", "bunner/assets/sounds/sidewalk0.wav");
-    this.addSound("splash0", "bunner/assets/sounds/splash0.wav");
-    this.addSound("splat0", "bunner/assets/sounds/splat0.wav");
+    this.theme.addSound("theme", "bunner/assets/music/theme.ogg");
+    this.addSound("bell0", "bunner/assets/sounds/bell0.ogg");
+    this.addSound("dirt0", "bunner/assets/sounds/dirt0.ogg");
+    this.addSound("eagle0", "bunner/assets/sounds/eagle0.ogg");
+    this.addSound("grass0", "bunner/assets/sounds/grass0.ogg");
+    this.addSound("jump0", "bunner/assets/sounds/jump0.ogg");
+    this.addSound("log0", "bunner/assets/sounds/log0.ogg");
+    this.addSound("road0", "bunner/assets/sounds/road0.ogg");
+    this.addSound("sidewalk0", "bunner/assets/sounds/sidewalk0.ogg");
+    this.addSound("splash0", "bunner/assets/sounds/splash0.ogg");
+    this.addSound("splat0", "bunner/assets/sounds/splat0.ogg");
     for (int i = 0; i < 4; i++) {
-      this.addSound("honk" + i, String.format("bunner/assets/sounds/honk%d.wav", i));
+      this.addSound("honk" + i, String.format("bunner/assets/sounds/honk%d.ogg", i));
     }
     for (int i = 0; i < 2; i++) {
-      this.addSound("train" + i, String.format("bunner/assets/sounds/train%d.wav", i));
+      this.addSound("train" + i, String.format("bunner/assets/sounds/train%d.ogg", i));
     }
     for (int i = 0; i < 6; i++) {
-      this.addSound("zoom" + i, String.format("bunner/assets/sounds/zoom%d.wav", i));
+      this.addSound("zoom" + i, String.format("bunner/assets/sounds/zoom%d.ogg", i));
     }
     this.riverSound = new LoopSound("river", 2);
     this.trafficSound = new LoopSound("traffic", 3);

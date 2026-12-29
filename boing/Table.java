@@ -20,16 +20,16 @@ public class Table extends Stage {
   private int aiOffset = 0;
 
   public Table(boolean twoPlayers) {
-    this.addSound("theme", "boing/assets/music/theme.wav");
-    this.addSound("score_goal0", "boing/assets/sounds/score_goal0.wav");
-    this.addSound("bounce_synth0", "boing/assets/sounds/bounce_synth0.wav");
-    this.addSound("hit_slow0", "boing/assets/sounds/hit_slow0.wav");
-    this.addSound("hit_medium0", "boing/assets/sounds/hit_medium0.wav");
-    this.addSound("hit_fast0", "boing/assets/sounds/hit_fast0.wav");
-    this.addSound("hit_veryfast0", "boing/assets/sounds/hit_veryfast0.wav");
+    this.addSound("theme", "boing/assets/music/theme.ogg");
+    this.addSound("score_goal0", "boing/assets/sounds/score_goal0.ogg");
+    this.addSound("bounce_synth0", "boing/assets/sounds/bounce_synth0.ogg");
+    this.addSound("hit_slow0", "boing/assets/sounds/hit_slow0.ogg");
+    this.addSound("hit_medium0", "boing/assets/sounds/hit_medium0.ogg");
+    this.addSound("hit_fast0", "boing/assets/sounds/hit_fast0.ogg");
+    this.addSound("hit_veryfast0", "boing/assets/sounds/hit_veryfast0.ogg");
     for (int i = 0; i < 5; i++) {
-      this.addSound("bounce" + i, String.format("boing/assets/sounds/bounce%d.wav", i));
-      this.addSound("hit" + i, String.format("boing/assets/sounds/hit%d.wav", i));
+      this.addSound("bounce" + i, String.format("boing/assets/sounds/bounce%d.ogg", i));
+      this.addSound("hit" + i, String.format("boing/assets/sounds/hit%d.ogg", i));
     }
 
     this.addBackdrop("table", "boing/assets/images/table.png");

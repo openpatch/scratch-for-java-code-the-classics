@@ -1,12 +1,9 @@
 package avenger;
 
 import org.openpatch.scratch.Layer;
-import java.awt.image.BufferedImage;
-import java.io.File;
-import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
-import javax.imageio.ImageIO;
+import org.openpatch.scratch.Pixels;
 import org.openpatch.scratch.Random;
 import org.openpatch.scratch.TextAlign;
 import org.openpatch.scratch.drawing.BitmapText;
@@ -221,20 +218,14 @@ public class Play extends Stage {
   }
 
   private void loadTerrainMask() {
-    try {
-      BufferedImage terrain = ImageIO.read(new File(Utils.img("terrain")));
-      this.maskWidth = terrain.getWidth();
-      this.maskHeight = terrain.getHeight();
-      this.terrainMask = new boolean[this.maskWidth * this.maskHeight];
-      for (int y = 0; y < this.maskHeight; y++) {
-        for (int x = 0; x < this.maskWidth; x++) {
-          this.terrainMask[y * this.maskWidth + x] = (terrain.getRGB(x, y) >>> 24) > 127;
-        }
+    Pixels terrain = Pixels.of(Utils.img("terrain"));
+    this.maskWidth = terrain.getWidth();
+    this.maskHeight = terrain.getHeight();
+    this.terrainMask = new boolean[this.maskWidth * this.maskHeight];
+    for (int y = 0; y < this.maskHeight; y++) {
+      for (int x = 0; x < this.maskWidth; x++) {
+        this.terrainMask[y * this.maskWidth + x] = (terrain.getArgb(x, y) >>> 24) > 127;
       }
-    } catch (IOException e) {
-      this.maskWidth = 0;
-      this.maskHeight = 0;
-      this.terrainMask = new boolean[0];
     }
   }
 

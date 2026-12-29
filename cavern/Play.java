@@ -92,25 +92,25 @@ public class Play extends Stage {
   }
 
   public Play(boolean withPlayer) {
-    this.theme.addSound("theme", "cavern/assets/music/theme.wav");
+    this.theme.addSound("theme", "cavern/assets/music/theme.ogg");
     this.soundOn = withPlayer;
 
     for (int i = 0; i < 4; i++) {
       this.addBackdrop("bg" + i, String.format("cavern/assets/images/bg%d.png", i));
     }
 
-    this.addSound("level0", "cavern/assets/sounds/level0.wav");
-    this.addSound("over0", "cavern/assets/sounds/over0.wav");
-    this.addSound("die0", "cavern/assets/sounds/die0.wav");
-    this.addSound("jump0", "cavern/assets/sounds/jump0.wav");
-    this.addSound("bonus0", "cavern/assets/sounds/bonus0.wav");
-    this.addSound("score0", "cavern/assets/sounds/score0.wav");
+    this.addSound("level0", "cavern/assets/sounds/level0.ogg");
+    this.addSound("over0", "cavern/assets/sounds/over0.ogg");
+    this.addSound("die0", "cavern/assets/sounds/die0.ogg");
+    this.addSound("jump0", "cavern/assets/sounds/jump0.ogg");
+    this.addSound("bonus0", "cavern/assets/sounds/bonus0.ogg");
+    this.addSound("score0", "cavern/assets/sounds/score0.ogg");
     for (int i = 0; i < 4; i++) {
-      this.addSound("blow" + i, String.format("cavern/assets/sounds/blow%d.wav", i));
-      this.addSound("laser" + i, String.format("cavern/assets/sounds/laser%d.wav", i));
-      this.addSound("ouch" + i, String.format("cavern/assets/sounds/ouch%d.wav", i));
-      this.addSound("pop" + i, String.format("cavern/assets/sounds/pop%d.wav", i));
-      this.addSound("trap" + i, String.format("cavern/assets/sounds/trap%d.wav", i));
+      this.addSound("blow" + i, String.format("cavern/assets/sounds/blow%d.ogg", i));
+      this.addSound("laser" + i, String.format("cavern/assets/sounds/laser%d.ogg", i));
+      this.addSound("ouch" + i, String.format("cavern/assets/sounds/ouch%d.ogg", i));
+      this.addSound("pop" + i, String.format("cavern/assets/sounds/pop%d.ogg", i));
+      this.addSound("trap" + i, String.format("cavern/assets/sounds/trap%d.ogg", i));
     }
 
     if (withPlayer) {

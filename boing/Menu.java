@@ -8,9 +8,9 @@ public class Menu extends Stage {
     this.addBackdrop("menu0", "boing/assets/images/menu0.png");
     this.addBackdrop("menu1", "boing/assets/images/menu1.png");
 
-    this.addSound("theme", "boing/assets/music/theme.wav");
-    this.addSound("up", "boing/assets/sounds/up.wav");
-    this.addSound("down", "boing/assets/sounds/down.wav");
+    this.addSound("theme", "boing/assets/music/theme.ogg");
+    this.addSound("up", "boing/assets/sounds/up.ogg");
+    this.addSound("down", "boing/assets/sounds/down.ogg");
   }
 
   @Override

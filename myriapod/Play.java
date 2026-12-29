@@ -43,7 +43,7 @@ public class Play extends Stage {
   }
 
   public Play(boolean withPlayer) {
-    this.theme.addSound("theme", "myriapod/assets/music/theme.wav");
+    this.theme.addSound("theme", "myriapod/assets/music/theme.ogg");
     this.sortBy(Comparator.comparingInt(Play::drawLayer)
         .thenComparingInt(sprite -> sprite instanceof MyrActor actor ? actor.my : 0));
 
@@ -51,17 +51,17 @@ public class Play extends Stage {
       this.addBackdrop("bg" + i, String.format("myriapod/assets/images/bg%d.png", i));
     }
 
-    this.addSound("gameover", "myriapod/assets/sounds/gameover.wav");
-    this.addSound("wave0", "myriapod/assets/sounds/wave0.wav");
-    this.addSound("laser0", "myriapod/assets/sounds/laser0.wav");
-    this.addSound("rock_destroy0", "myriapod/assets/sounds/rock_destroy0.wav");
-    this.addSound("totem_create0", "myriapod/assets/sounds/totem_create0.wav");
-    this.addSound("totem_destroy0", "myriapod/assets/sounds/totem_destroy0.wav");
-    this.addSound("segment_explode0", "myriapod/assets/sounds/segment_explode0.wav");
-    this.addSound("player_explode0", "myriapod/assets/sounds/player_explode0.wav");
-    this.addSound("meanie_explode0", "myriapod/assets/sounds/meanie_explode0.wav");
+    this.addSound("gameover", "myriapod/assets/sounds/gameover.ogg");
+    this.addSound("wave0", "myriapod/assets/sounds/wave0.ogg");
+    this.addSound("laser0", "myriapod/assets/sounds/laser0.ogg");
+    this.addSound("rock_destroy0", "myriapod/assets/sounds/rock_destroy0.ogg");
+    this.addSound("totem_create0", "myriapod/assets/sounds/totem_create0.ogg");
+    this.addSound("totem_destroy0", "myriapod/assets/sounds/totem_destroy0.ogg");
+    this.addSound("segment_explode0", "myriapod/assets/sounds/segment_explode0.ogg");
+    this.addSound("player_explode0", "myriapod/assets/sounds/player_explode0.ogg");
+    this.addSound("meanie_explode0", "myriapod/assets/sounds/meanie_explode0.ogg");
     for (int i = 0; i < 4; i++) {
-      this.addSound("hit" + i, String.format("myriapod/assets/sounds/hit%d.wav", i));
+      this.addSound("hit" + i, String.format("myriapod/assets/sounds/hit%d.ogg", i));
     }
 
     if (withPlayer) {
