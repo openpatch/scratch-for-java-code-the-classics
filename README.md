@@ -1,6 +1,6 @@
 # Scratch for Java - Code the Classics
 
-Reimplementations of the games from *Code the Classics Volume 1* and *Code the Classics Volume 2* by Raspberry Pi Press, using [Scratch for Java](https://scratch4j.openpatch.org/) 7.0:
+Reimplementations of the games from *Code the Classics Volume 1* and *Code the Classics Volume 2* by Raspberry Pi Press, using [Scratch for Java](https://scratch4j.openpatch.org/) 7.4. They run on the desktop and in the browser with [Codebude](https://codebude.openpatch.org/):
 
 Volume 1:
 
@@ -18,9 +18,9 @@ Volume 2:
 - Kinetix
 - Leading Edge
 
-Download the Scratch for Java 7.0 jar (`scratch-<version>-all.jar`, https://scratch4j.openpatch.org/download) and put it into the `+libs` folder. It runs on Windows, macOS and Linux.
+Download the Scratch for Java 7.4 jar (`scratch-<version>-all.jar`, https://scratch4j.openpatch.org/download) and put it into the `+libs` folder. It runs on Windows, macOS and Linux.
 
-This repo works in Scratch for Java Studio and in VS Code. For IntelliJ or Eclipse you need to configure the path to the library yourself.
+This repo works in Scratch for Java Studio and in VS Code. In Codebude there is nothing to install, see [below](#codebude). For IntelliJ or Eclipse you need to configure the path to the library yourself.
 
 Run the `main` method of each game's `Game` class to start it (for example `boing.Game`).
 
@@ -40,7 +40,7 @@ On Windows, use `;` instead of `:` in the runtime classpath.
 
 ## Codebude
 
-The games also run in the browser, in [Codebude](https://codebude.openpatch.org/). Each
+The games also run in the browser, in [Codebude](https://codebude.openpatch.org/), which brings Scratch for Java 7.4 with it. Each
 [release](https://github.com/openpatch/scratch-for-java-code-the-classics/releases) has one zip per game
 (`boing-codebude-<version>.zip`): create a Java project, import the zip, open the `Game` class and press Run.
 
